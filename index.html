@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Viewport</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #0b0b0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .game-viewport {
+      position: relative;
+      width: min(100vw, calc(100vh * (960 / 540)));
+      aspect-ratio: 960 / 540;
+      background-color: #000;
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .scanline-overlay {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.25) 2px,
+        rgba(0, 0, 0, 0.25) 4px
+      );
+      z-index: 10;
+    }
+
+    .inversion-overlay {
+      backdrop-filter: invert(0);
+      -webkit-backdrop-filter: invert(0);
+      mix-blend-mode: difference;
+      background-color: transparent;
+      z-index: 20;
+      transition: background-color 0.08s linear;
+    }
+
+    .inversion-overlay.active {
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-viewport" id="game-viewport">
+    <canvas id="game-canvas" width="960" height="540"></canvas>
+    <div class="overlay scanline-overlay" id="scanline-overlay" aria-hidden="true"></div>
+    <div class="overlay inversion-overlay" id="inversion-overlay" aria-hidden="true"></div>
+  </div>
+</body>
+</html>
