@@ -67,11 +67,146 @@
     .inversion-overlay.active {
       background-color: #ffffff;
     }
+
+    .hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 15;
+      pointer-events: none;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      color: #f4f4f8;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+      user-select: none;
+    }
+
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(10, 10, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 6px 12px;
+      backdrop-filter: blur(2px);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-item {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      color: #9aa0b4;
+      text-transform: uppercase;
+    }
+
+    .hud-value {
+      color: #ffffff;
+    }
+
+    .hud-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .control-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #2b3348;
+      border: 1px solid #4c5a7d;
+      color: #dce6ff;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .flip-countdown {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 196, 61, 0.16);
+      border: 1px solid rgba(255, 196, 61, 0.5);
+      color: #ffd166;
+      font-size: 11px;
+    }
+
+    .hud-progress {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hud-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #4cc9f0, #f72585);
+      transition: width 0.15s ease-out;
+    }
   </style>
 </head>
 <body>
   <div class="game-viewport" id="game-viewport">
     <canvas id="game-canvas" width="960" height="540"></canvas>
+    <header class="hud" id="hud" aria-label="Game HUD">
+      <div class="hud-bar">
+        <div class="hud-stats">
+          <div class="hud-item">
+            <span class="hud-label">LVL</span>
+            <span class="hud-value" id="hud-level">1</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hud-score">000000</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">TIME</span>
+            <span class="hud-value" id="hud-time">00:00</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">LIVES</span>
+            <span class="hud-value" id="hud-lives">3</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">COINS</span>
+            <span class="hud-value" id="hud-coins">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">CP</span>
+            <span class="hud-value" id="hud-checkpoint">0</span>
+          </div>
+        </div>
+        <div class="hud-status">
+          <span class="control-badge" id="hud-control-mode">NORMAL</span>
+          <span class="flip-countdown" id="hud-flip-countdown">FLIP: --</span>
+        </div>
+      </div>
+      <div class="hud-progress" id="hud-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="hud-progress-fill" id="hud-progress-fill"></div>
+      </div>
+    </header>
     <div class="overlay scanline-overlay" id="scanline-overlay" aria-hidden="true"></div>
     <div class="overlay inversion-overlay" id="inversion-overlay" aria-hidden="true"></div>
   </div>
